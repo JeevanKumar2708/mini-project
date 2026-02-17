@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>FleetTrack</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="sidebar">
+    <h2>🚚 FleetTrack</h2>
+    <ul>
+        <li onclick="showPage('dashboard')">Dashboard</li>
+        <li onclick="showPage('vehicles')">Vehicles</li>
+        <li onclick="showPage('drivers')">Drivers</li>
+        <li onclick="showPage('trips')">Trips</li>
+        <li onclick="showPage('maintenance')">Maintenance</li>
+        <li onclick="showPage('fuel')">Fuel</li>
+        <li onclick="showPage('reports')">Reports</li>
+        <li onclick="logout()">Logout</li>
+    </ul>
+</div>
+
+<div class="main">
+
+    <div id="dashboard" class="page active">
+        <h1>Dashboard Overview</h1>
+
+        <div class="cards">
+            <div class="card">
+                <h3>Total Vehicles</h3>
+                <p id="vehicleCount">0</p>
+            </div>
+
+            <div class="card">
+                <h3>Total Drivers</h3>
+                <p id="driverCount">0</p>
+            </div>
+
+            <div class="card">
+                <h3>Total Trips</h3>
+                <p id="tripCount">0</p>
+            </div>
+        </div>
+    </div>
+
+    <div id="vehicles" class="page">
+        <h2>Vehicle Management</h2>
+        <input type="text" id="vehicleName" placeholder="Enter Vehicle Name">
+        <button onclick="addVehicle()">Add Vehicle</button>
+        <ul id="vehicleList"></ul>
+    </div>
+
+    <div id="drivers" class="page">
+        <h2>Driver Management</h2>
+        <input type="text" id="driverName" placeholder="Enter Driver Name">
+        <button onclick="addDriver()">Add Driver</button>
+        <ul id="driverList"></ul>
+    </div>
+
+    <div id="trips" class="page">
+        <h2>Trip Logs</h2>
+        <input type="text" id="tripInput" placeholder="Trip Details">
+        <button onclick="addTrip()">Add Trip</button>
+        <ul id="tripList"></ul>
+    </div>
+
+    <div id="maintenance" class="page">
+        <h2>Maintenance Schedule</h2>
+        <input type="date" id="maintenanceDate">
+        <button onclick="addMaintenance()">Schedule</button>
+        <ul id="maintenanceList"></ul>
+    </div>
+
+    <div id="fuel" class="page">
+        <h2>Fuel Records</h2>
+        <input type="number" id="fuelAmount" placeholder="Fuel (Liters)">
+        <button onclick="addFuel()">Add Record</button>
+        <ul id="fuelList"></ul>
+    </div>
+
+    <div id="reports" class="page">
+        <h2>Summary Report</h2>
+        <p>Total Vehicles: <span id="rVehicles"></span></p>
+        <p>Total Drivers: <span id="rDrivers"></span></p>
+        <p>Total Trips: <span id="rTrips"></span></p>
+    </div>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
